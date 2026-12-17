@@ -7,6 +7,7 @@ from app.models.auth import (
     UserRole,
     UserSession,
 )
+from app.models.dashboard import LearningProgress, Notification, UserActivity
 
 __all__ = [
     "User",
@@ -16,4 +17,7 @@ __all__ = [
     "UserRole",
     "UserSession",
     "PasswordResetToken",
+    "LearningProgress",
+    "UserActivity",
+    "Notification",
 ]

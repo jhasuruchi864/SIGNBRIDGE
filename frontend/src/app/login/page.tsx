@@ -26,7 +26,7 @@ export default function LoginPage() {
         method: "POST",
         body: JSON.stringify({ email, password, remember_me: rememberMe }),
       });
-      router.push("/");
+      router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid email or password.");
     } finally {
