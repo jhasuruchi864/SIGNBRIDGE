@@ -30,7 +30,7 @@ const SECTIONS = [
     title: "MAIN",
     items: [
       { label: "Overview", href: "/dashboard", icon: Home, active: true },
-      { label: "Smart Communication", href: "#quick-access", icon: MessageSquare },
+      { label: "Smart Communication", href: "/dashboard/communication", icon: MessageSquare },
       { label: "Sign Language Studio", href: "#quick-access", icon: Video },
       { label: "My Learning", href: "#learning-progress", icon: BookOpen },
       { label: "Sign Dictionary", href: "#quick-access", icon: Languages },
