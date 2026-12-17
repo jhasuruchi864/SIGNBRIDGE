@@ -1,69 +1,172 @@
-import Image from "next/image";
+import { Navbar } from "@/components/layout/Navbar";
+import { HeroSection } from "@/components/home/HeroSection";
+import { QuickAccessSection } from "@/components/home/QuickAccessSection";
+import { CheckCircle2, HeartHandshake, Mail, ShieldCheck } from "lucide-react";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Navbar />
+
+      <main className="flex-1">
+        <HeroSection />
+        <QuickAccessSection />
+
+        {/* About Section */}
+        <section
+          id="about"
+          aria-labelledby="about-heading"
+          className="border-t border-border/70 bg-card/60 py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+              <div className="space-y-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  About SignBridge
+                </span>
+                <h2
+                  id="about-heading"
+                  className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+                >
+                  Built with Deaf &amp; Hard-of-Hearing communities at the center
+                </h2>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  SignBridge combines computer vision, Indian Sign Language (ISL)
+                  education, and accessible design to remove everyday communication
+                  barriers in classrooms, workplaces, healthcare, and daily life.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                  <HeartHandshake className="h-6 w-6 text-primary" aria-hidden="true" />
+                  <h3 className="mt-3 font-semibold text-foreground">Inclusive by Design</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    High-contrast typography, keyboard-first navigation, and clear visual hierarchy.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                  <ShieldCheck className="h-6 w-6 text-primary" aria-hidden="true" />
+                  <h3 className="mt-3 font-semibold text-foreground">Privacy First</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Respectful, secure handling of video and communication sessions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features & ISL Academy & Community */}
+        <section
+          id="features"
+          aria-labelledby="features-heading"
+          className="py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+                <h2 id="features-heading" className="text-lg font-bold text-foreground">
+                  Real-Time AI Translation
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Powered by OpenCV, MediaPipe, and PyTorch to recognize hand
+                  gestures and bridge conversations in real time.
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-foreground">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>Sign-to-text &amp; speech output</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>Live captions for hearing speakers</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                id="isl-academy"
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+              >
+                <h2 className="text-lg font-bold text-foreground">ISL Academy</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Structured Indian Sign Language courses, visual flashcards, and
+                  guided practice for families, students, and organizations.
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-foreground">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>Beginner to advanced ISL tracks</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>Interactive visual sign dictionary</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                id="community"
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+              >
+                <h2 className="text-lg font-bold text-foreground">Community &amp; Careers</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Connect with Deaf mentors, peer groups, and inclusive
+                  employers committed to accessible workplaces.
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-foreground">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>Inclusive job &amp; internship board</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>Community events &amp; peer support</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="border-t border-border/70 bg-card/60 py-14 sm:py-16"
+        >
+          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Mail className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h2
+              id="contact-heading"
+              className="mt-4 text-2xl font-bold tracking-tight text-foreground"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              Get in touch with SignBridge
+            </h2>
+            <p className="mt-2 text-base text-muted-foreground">
+              Have questions, feedback, or partnership ideas? Reach out to our
+              accessibility team anytime.
+            </p>
+            <div className="mt-6">
+              <a
+                href="mailto:hello@signbridge.org"
+                className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              >
+                hello@signbridge.org
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t border-border bg-card py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
+          <p>&copy; 2026 SignBridge. All rights reserved.</p>
+          <p>Built for Deaf, Hard-of-Hearing, and Hearing communities.</p>
+        </div>
+      </footer>
     </div>
   );
 }
