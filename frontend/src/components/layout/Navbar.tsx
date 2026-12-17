@@ -82,15 +82,19 @@ export function Navbar() {
         {/* Right: Auth / CTA Actions */}
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href="#contact"
-            onClick={() => handleNavClick("#contact")}
+            href="/profile-setup"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+          >
+            Settings
+          </Link>
+          <Link
+            href="/login"
             className="rounded-lg px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
           >
             Login
           </Link>
           <Link
-            href="#quick-access"
-            onClick={() => handleNavClick("#quick-access")}
+            href="/register"
             className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow"
           >
             Get Started
@@ -143,15 +147,22 @@ export function Navbar() {
           </ul>
           <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <Link
-              href="#contact"
-              onClick={() => handleNavClick("#contact")}
+              href="/profile-setup"
+              onClick={() => setMobileOpen(false)}
+              className="w-full rounded-xl border border-border px-4 py-2.5 text-center text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/5 hover:text-foreground"
+            >
+              Settings
+            </Link>
+            <Link
+              href="/login"
+              onClick={() => setMobileOpen(false)}
               className="w-full rounded-xl border border-border px-4 py-2.5 text-center text-sm font-medium text-foreground transition-colors hover:bg-primary/5"
             >
               Login
             </Link>
             <Link
-              href="#quick-access"
-              onClick={() => handleNavClick("#quick-access")}
+              href="/register"
+              onClick={() => setMobileOpen(false)}
               className="w-full rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
               Get Started
