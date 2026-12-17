@@ -16,7 +16,7 @@ export default function HomePage() {
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="border-t border-border/70 bg-card/60 py-16 sm:py-20"
+          className="border-t border-border/70 bg-card/60 py-12 sm:py-14"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
@@ -60,7 +60,7 @@ export default function HomePage() {
         <section
           id="features"
           aria-labelledby="features-heading"
-          className="py-16 sm:py-20"
+          className="py-12 sm:py-14"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -133,7 +133,7 @@ export default function HomePage() {
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="border-t border-border/70 bg-card/60 py-14 sm:py-16"
+          className="border-t border-border/70 bg-card/60 py-12 sm:py-14"
         >
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">

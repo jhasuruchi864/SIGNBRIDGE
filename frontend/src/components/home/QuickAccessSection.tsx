@@ -42,7 +42,7 @@ const QUICK_ACCESS_ITEMS = [
     accent: "bg-secondary/40 text-foreground",
   },
   {
-    title: "Find Opportunities",
+    title: "Career Opportunities",
     description:
       "Discover inclusive employers, Deaf-friendly workplaces, and community mentorship.",
     href: "#community",
@@ -64,7 +64,7 @@ export function QuickAccessSection() {
     <section
       id="quick-access"
       aria-labelledby="quick-access-heading"
-      className="py-16 sm:py-20"
+      className="py-10 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
@@ -87,7 +87,7 @@ export function QuickAccessSection() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
               >
                 <div>
                   <div
