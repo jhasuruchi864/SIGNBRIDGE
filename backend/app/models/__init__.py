@@ -7,6 +7,7 @@ from app.models.auth import (
     UserRole,
     UserSession,
 )
+from app.models.communication import CommunicationSession
 from app.models.dashboard import LearningProgress, Notification, UserActivity
 
 __all__ = [
@@ -20,4 +21,5 @@ __all__ = [
     "LearningProgress",
     "UserActivity",
     "Notification",
+    "CommunicationSession",
 ]

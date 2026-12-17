@@ -34,7 +34,7 @@ const QUICK_ACCESS_CARDS = [
   {
     title: "Smart Communication",
     description: "Real-time sign-to-text & speech translation.",
-    href: "/#features",
+    href: "/dashboard/communication",
     icon: MessageSquare,
   },
   {
