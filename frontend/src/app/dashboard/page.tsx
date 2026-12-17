@@ -583,11 +583,19 @@ export default function DashboardPage() {
               aria-labelledby="a11y-heading"
               className="rounded-3xl border border-border bg-card p-6 shadow-sm"
             >
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-5 w-5 text-primary" aria-hidden="true" />
-                <h2 id="a11y-heading" className="text-lg font-bold text-foreground">
-                  Accessibility Shortcuts
-                </h2>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="h-5 w-5 text-primary" aria-hidden="true" />
+                  <h2 id="a11y-heading" className="text-lg font-bold text-foreground">
+                    Accessibility Shortcuts
+                  </h2>
+                </div>
+                <Link
+                  href="/dashboard/settings/accessibility"
+                  className="text-xs font-semibold text-primary hover:underline"
+                >
+                  All Settings &rarr;
+                </Link>
               </div>
 
               {a11yMessage && (

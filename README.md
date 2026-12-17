@@ -23,6 +23,7 @@ SignBridge is a full-stack accessibility platform designed to bridge communicati
 | **Feature 02: Complete Homepage** | Done | Soft lavender & blue theme, sticky `Navbar`, `HeroSection` with ISL illustration, `QuickAccessSection` (6 cards), anchor sections |
 | **Feature 03: Authentication System** | Done | Argon2 hashing, JWT + HttpOnly cookies, RBAC (`User`, `Teacher`, `Employer`, `Moderator`, `Administrator`), `/register`, `/login`, `/forgot-password`, `/reset-password`, `/profile-setup` |
 | **Feature 04: User Dashboard** | Done | Protected `/dashboard`, sticky sidebar & mobile drawer, header + search + profile dropdown, welcome banner, learning progress, activities, notifications, recommendations, accessibility shortcuts |
+| **Feature 05: Accessibility Settings** | Done | `/dashboard/settings/accessibility`, global `AccessibilityProvider`, Light/Dark/System themes, High Contrast, Font Size/Family/Spacing/Line Height, Captions, Reduce Motion, Large Touch Targets, `GET`/`PUT /api/users/accessibility-settings` |
 | **Feature 05+: Upcoming** | Planned | Real-time AI Sign-to-Text Studio, ISL Academy courses, Sign Dictionary, Career Hub |
 
 ---

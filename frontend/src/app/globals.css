@@ -12,6 +12,86 @@
   --border: #e7e4f5;
 }
 
+html[data-theme="dark"] {
+  --background: #13121d;
+  --foreground: #f4f2ff;
+  --primary: #9d85ec;
+  --primary-foreground: #13121d;
+  --secondary: #3b5998;
+  --secondary-foreground: #f4f2ff;
+  --muted: #b0adc7;
+  --card: #1d1b2b;
+  --border: #2f2c44;
+}
+
+html[data-contrast="high"] {
+  --foreground: #000000;
+  --muted: #242337;
+  --border: #5a48a8;
+}
+
+html[data-theme="dark"][data-contrast="high"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #e5e2f7;
+  --card: #0e0d16;
+  --border: #a992f7;
+}
+
+html[data-contrast="enhanced"] {
+  --primary: #5e3fc4;
+  --border: #8065d8;
+}
+
+html[data-font-size="small"] {
+  font-size: 14px;
+}
+
+html[data-font-size="medium"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+html[data-font-size="extra-large"] {
+  font-size: 20px;
+}
+
+html[data-font-family="easy-read"] body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+html[data-font-family="dyslexia-friendly"] body {
+  font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
+}
+
+html[data-text-spacing="increased"] body {
+  letter-spacing: 0.04em;
+  word-spacing: 0.08em;
+}
+
+html[data-line-height="relaxed"] body {
+  line-height: 1.75;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-large-targets="true"] button,
+html[data-large-targets="true"] a,
+html[data-large-targets="true"] input,
+html[data-large-targets="true"] select {
+  min-height: 44px;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -36,7 +116,6 @@ body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* Accessible keyboard focus ring */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;

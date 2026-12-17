@@ -133,7 +133,7 @@ export function DashboardHeader({
                   <span>Account Settings</span>
                 </Link>
                 <Link
-                  href="#accessibility-shortcuts"
+                  href="/dashboard/settings/accessibility"
                   role="menuitem"
                   onClick={() => setDropdownOpen(false)}
                   className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-foreground hover:bg-[#F3F0FF] hover:text-primary"
