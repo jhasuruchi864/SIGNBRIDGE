@@ -64,7 +64,7 @@ const QUICK_ACCESS_CARDS = [
   {
     title: "Emergency Assistance",
     description: "Quick-access text & location emergency support.",
-    href: "/#contact",
+    href: "/dashboard/emergency",
     icon: PhoneCall,
   },
 ];

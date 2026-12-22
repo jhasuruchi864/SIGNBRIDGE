@@ -31,6 +31,14 @@ from app.models.education import (
     EducationModule,
     EducationResource,
 )
+from app.models.emergency import (
+    EmergencyAcknowledgement,
+    EmergencyContact,
+    EmergencyMessageTemplate,
+    EmergencyNotification,
+    EmergencyProfile,
+    EmergencyRequest,
+)
 from app.models.isl import (
     ISLAchievement,
     ISLCertificate,
