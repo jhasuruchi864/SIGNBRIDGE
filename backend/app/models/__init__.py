@@ -9,6 +9,17 @@ from app.models.auth import (
 )
 from app.models.communication import CommunicationSession
 from app.models.dashboard import LearningProgress, Notification, UserActivity
+from app.models.education import (
+    AssignmentFeedback,
+    AssignmentSubmission,
+    CourseAnnouncement,
+    CourseEnrollment,
+    EducationAssignment,
+    EducationCourse,
+    EducationLesson,
+    EducationModule,
+    EducationResource,
+)
 from app.models.isl import (
     ISLAchievement,
     ISLCertificate,

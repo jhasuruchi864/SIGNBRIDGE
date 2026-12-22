@@ -27,6 +27,7 @@ SignBridge is a full-stack accessibility platform designed to bridge communicati
 | **Feature 06: Smart Communication** | Done | `/dashboard/communication`, Speech-to-Text (`SpeechRecognition`), Text-to-Speech (`SpeechSynthesis`), Two-Way Conversation View, Explicit Session History (`POST`/`GET`/`DELETE /api/communication/sessions`) |
 | **Feature 07: ISL Learning Academy** | Done | `/dashboard/isl-academy`, Beginner/Intermediate/Advanced ISL courses, A–Z two-handed alphabet studio, lesson player, quiz engine, progress tracking, achievements & downloadable certificates (`/api/isl/*`) |
 | **Feature 09: AI ISL Recognition** | Done | `/dashboard/ai-sign-recognition`, webcam integration, PyTorch + MediaPipe landmark pipeline (`ml/isl_recognition/`), `/api/sign-recognition/*`, explicit session history |
+| **Feature 10: Accessible Education Portal** | Done | `/dashboard/education`, Student & Teacher RBAC experiences, course management, assignments, submissions, grading, announcements & notifications (`/api/education/*`) |
 | **Feature 05+: Upcoming** | Planned | Real-time AI Sign-to-Text Studio, ISL Academy courses, Sign Dictionary, Career Hub |
 
 ---
