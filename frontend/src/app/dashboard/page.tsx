@@ -40,7 +40,7 @@ const QUICK_ACCESS_CARDS = [
   {
     title: "Learn Sign Language",
     description: "Structured ISL lessons for every skill level.",
-    href: "/#isl-academy",
+    href: "/dashboard/isl-academy",
     icon: BookOpen,
   },
   {

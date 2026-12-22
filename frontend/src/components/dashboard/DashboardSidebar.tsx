@@ -32,7 +32,7 @@ const SECTIONS = [
       { label: "Overview", href: "/dashboard", icon: Home, active: true },
       { label: "Smart Communication", href: "/dashboard/communication", icon: MessageSquare },
       { label: "Sign Language Studio", href: "#quick-access", icon: Video },
-      { label: "My Learning", href: "#learning-progress", icon: BookOpen },
+      { label: "My Learning", href: "/dashboard/isl-academy", icon: BookOpen },
       { label: "Sign Dictionary", href: "#quick-access", icon: Languages },
     ],
   },

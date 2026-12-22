@@ -9,6 +9,18 @@ from app.models.auth import (
 )
 from app.models.communication import CommunicationSession
 from app.models.dashboard import LearningProgress, Notification, UserActivity
+from app.models.isl import (
+    ISLAchievement,
+    ISLCertificate,
+    ISLCourse,
+    ISLEnrollment,
+    ISLLesson,
+    ISLLessonProgress,
+    ISLQuestion,
+    ISLQuiz,
+    ISLQuizAttempt,
+    ISLUserAchievement,
+)
 
 __all__ = [
     "User",
@@ -22,4 +34,14 @@ __all__ = [
     "UserActivity",
     "Notification",
     "CommunicationSession",
+    "ISLCourse",
+    "ISLLesson",
+    "ISLQuiz",
+    "ISLQuestion",
+    "ISLQuizAttempt",
+    "ISLEnrollment",
+    "ISLLessonProgress",
+    "ISLAchievement",
+    "ISLUserAchievement",
+    "ISLCertificate",
 ]
