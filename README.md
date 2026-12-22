@@ -32,6 +32,7 @@ SignBridge is a full-stack accessibility platform designed to bridge communicati
 | **Feature 12: Emergency Assistance** | Done | `/dashboard/emergency`, explicit SOS confirmation, trusted contacts, optional geolocation, English/Hindi templates, expiring acknowledgement tokens (`/api/emergency/*`) |
 | **Feature 13: Community & Social Network** | Done | `/dashboard/community`, social feed, likes/comments/replies, follow/block, public & private groups, events, saved posts, reporting (`/api/community/*`) |
 | **Feature 14: Messaging & Notifications** | Done | `/dashboard/messages` & `/dashboard/notifications`, authenticated WebSocket (`WS /api/ws/{id}`), 1-to-1 & group chat, read receipts, TTS playback, notification center & preferences (`/api/messages/*`, `/api/notifications/*`) |
+| **Feature 15: Admin Dashboard** | Done | `/admin`, strict `Administrator` RBAC, 12-section console, user/role management with last-admin protection, verifications, course & community moderation, AI/emergency monitoring, audit logs (`/api/admin/*`) |
 | **Feature 05+: Upcoming** | Planned | Real-time AI Sign-to-Text Studio, ISL Academy courses, Sign Dictionary, Career Hub |
 
 ---
