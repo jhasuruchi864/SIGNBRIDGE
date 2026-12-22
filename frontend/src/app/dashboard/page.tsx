@@ -58,7 +58,7 @@ const QUICK_ACCESS_CARDS = [
   {
     title: "Career Opportunities",
     description: "Explore inclusive employers and Deaf mentors.",
-    href: "/#community",
+    href: "/dashboard/career",
     icon: Briefcase,
   },
   {
