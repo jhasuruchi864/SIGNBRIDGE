@@ -21,6 +21,11 @@ from app.models.isl import (
     ISLQuizAttempt,
     ISLUserAchievement,
 )
+from app.models.recognition import (
+    RecognitionModelMetadata,
+    RecognitionPrediction,
+    RecognitionSession,
+)
 
 __all__ = [
     "User",
