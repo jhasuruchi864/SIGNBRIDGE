@@ -1,3 +1,10 @@
+from app.models.admin import (
+    AdminAuditLog,
+    AdminNotification,
+    ModerationAction,
+    ReportAssignment,
+    VerificationReview,
+)
 from app.models.auth import (
     AccessibilitySetting,
     PasswordResetToken,

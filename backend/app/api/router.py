@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.routes.accessibility import router as accessibility_router
+from app.api.routes.admin import router as admin_router
 from app.api.routes.auth import router as auth_router
 from app.api.routes.career import router as career_router
 from app.api.routes.communication import router as communication_router
@@ -28,3 +29,4 @@ api_router.include_router(career_router)
 api_router.include_router(emergency_router)
 api_router.include_router(community_router)
 api_router.include_router(messaging_router)
+api_router.include_router(admin_router)
