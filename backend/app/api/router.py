@@ -6,6 +6,7 @@ from app.api.routes.career import router as career_router
 from app.api.routes.communication import router as communication_router
 from app.api.routes.dashboard import router as dashboard_router
 from app.api.routes.education import router as education_router
+from app.api.routes.emergency import router as emergency_router
 from app.api.routes.health import router as health_router
 from app.api.routes.isl import router as isl_router
 from app.api.routes.recognition import router as recognition_router
@@ -22,3 +23,4 @@ api_router.include_router(isl_router)
 api_router.include_router(recognition_router)
 api_router.include_router(education_router)
 api_router.include_router(career_router)
+api_router.include_router(emergency_router)
