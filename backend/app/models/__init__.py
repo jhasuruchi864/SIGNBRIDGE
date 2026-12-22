@@ -18,6 +18,20 @@ from app.models.career import (
     CareerResume,
     CareerSavedJob,
 )
+from app.models.community import (
+    CommunityBlock,
+    CommunityComment,
+    CommunityEvent,
+    CommunityEventRegistration,
+    CommunityFollow,
+    CommunityGroup,
+    CommunityMedia,
+    CommunityMembership,
+    CommunityPost,
+    CommunityReaction,
+    CommunityReport,
+    CommunitySavedPost,
+)
 from app.models.communication import CommunicationSession
 from app.models.dashboard import LearningProgress, Notification, UserActivity
 from app.models.education import (

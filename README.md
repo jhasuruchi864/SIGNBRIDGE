@@ -30,6 +30,7 @@ SignBridge is a full-stack accessibility platform designed to bridge communicati
 | **Feature 10: Accessible Education Portal** | Done | `/dashboard/education`, Student & Teacher RBAC experiences, course management, assignments, submissions, grading, announcements & notifications (`/api/education/*`) |
 | **Feature 11: Accessible Career Hub** | Done | `/dashboard/career`, job discovery & saving, applications & withdrawal, resume builder & download, rule-based guidance, interview prep, Employer Studio (`/api/career/*`) |
 | **Feature 12: Emergency Assistance** | Done | `/dashboard/emergency`, explicit SOS confirmation, trusted contacts, optional geolocation, English/Hindi templates, expiring acknowledgement tokens (`/api/emergency/*`) |
+| **Feature 13: Community & Social Network** | Done | `/dashboard/community`, social feed, likes/comments/replies, follow/block, public & private groups, events, saved posts, reporting (`/api/community/*`) |
 | **Feature 05+: Upcoming** | Planned | Real-time AI Sign-to-Text Studio, ISL Academy courses, Sign Dictionary, Career Hub |
 
 ---

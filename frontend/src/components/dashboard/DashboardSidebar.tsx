@@ -41,7 +41,7 @@ const SECTIONS = [
     items: [
       { label: "Education", href: "/dashboard/education", icon: GraduationCap },
       { label: "Career Hub", href: "/dashboard/career", icon: Briefcase },
-      { label: "Community", href: "/#community", icon: Users },
+      { label: "Community", href: "/dashboard/community", icon: Users },
     ],
   },
 ];
