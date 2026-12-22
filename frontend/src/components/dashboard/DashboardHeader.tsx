@@ -80,7 +80,7 @@ export function DashboardHeader({
         {/* Right: Notifications & Profile Dropdown */}
         <div className="flex items-center gap-3">
           <Link
-            href="#notifications"
+            href="/dashboard/notifications"
             aria-label={`Notifications (${unreadCount} unread)`}
             className="relative rounded-xl border border-border bg-background p-2 text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5"
           >

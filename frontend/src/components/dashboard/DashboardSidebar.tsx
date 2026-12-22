@@ -110,7 +110,17 @@ export function DashboardSidebar({
             <ul className="space-y-1">
               <li>
                 <Link
-                  href="#notifications"
+                  href="/dashboard/messages"
+                  onClick={onCloseMobile}
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/5 hover:text-foreground"
+                >
+                  <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Messages</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/dashboard/notifications"
                   onClick={onCloseMobile}
                   className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/5 hover:text-foreground"
                 >

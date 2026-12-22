@@ -65,6 +65,15 @@ from app.models.isl import (
     ISLQuizAttempt,
     ISLUserAchievement,
 )
+from app.models.messaging import (
+    Conversation,
+    ConversationMember,
+    Message,
+    MessageAttachment,
+    MessageReceipt,
+    MessageReport,
+    NotificationPreference,
+)
 from app.models.recognition import (
     RecognitionModelMetadata,
     RecognitionPrediction,
