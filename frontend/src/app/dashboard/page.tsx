@@ -52,7 +52,7 @@ const QUICK_ACCESS_CARDS = [
   {
     title: "Accessible Education",
     description: "Visual-first courses and captioned study tools.",
-    href: "/#about",
+    href: "/dashboard/education",
     icon: GraduationCap,
   },
   {
