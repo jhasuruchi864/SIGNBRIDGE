@@ -86,6 +86,13 @@ from app.models.recognition import (
     RecognitionPrediction,
     RecognitionSession,
 )
+from app.models.translator import (
+    FavoriteLanguage,
+    SavedPhrase,
+    SavedTranslation,
+    TranslationHistory,
+    TranslationPreference,
+)
 from app.models.video import (
     InterpreterRequest,
     VideoCallSession,
