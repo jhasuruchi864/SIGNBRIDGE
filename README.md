@@ -38,6 +38,7 @@ SignBridge is a full-stack accessibility platform designed to bridge communicati
 | **Feature 18: AI Multilingual Translator** | Done | `/dashboard/translator`, `/conversation`, `/history`, `/favorites`, `/settings`, 15-language capability registry, configurable provider abstraction (`TRANSLATION_PROVIDER`), TTS playback, history & phrases (`/api/translator/*`) |
 | **Feature 19: 3D ISL Avatar Studio** | Done | `/dashboard/isl-avatar`, `/studio`, `/explore`, `/practice`, `/favorites`, `/history`, `/settings`, Three.js articulated 3D human avatar, keyframe ISL animation playback, camera/speed/theme controls, practice & favorites (`/api/isl-avatar/*`) |
 | **Feature 20: Smart ISL Practice & AI Feedback** | Done | `/dashboard/isl-practice`, `/session`, `/lessons`, `/progress`, `/history`, `/settings`, 3D avatar reference + local webcam practice, structured hand visibility/configuration/movement feedback (`/api/isl-practice/*`) |
+| **Feature 21: Smart Sound & Environment Alerts** | Done | `/dashboard/sound-alerts`, `/live`, `/history`, `/settings`, `/devices`, explicit microphone monitoring, Web Audio RMS meter, configurable model status (`SOUND_MODEL_PROVIDER`), visual/vibration alert preferences (`/api/sound-alerts/*`) |
 | **Feature 05+: Upcoming** | Planned | Real-time AI Sign-to-Text Studio, ISL Academy courses, Sign Dictionary, Career Hub |
 
 ---

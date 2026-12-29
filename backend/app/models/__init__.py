@@ -115,6 +115,11 @@ from app.models.isl_practice import (
     ISLPracticePreference,
     ISLPracticeSession,
 )
+from app.models.sound_alerts import (
+    SoundAlertEvent,
+    SoundAlertPreference,
+    SoundMonitoringSession,
+)
 
 __all__ = [
     "User",
