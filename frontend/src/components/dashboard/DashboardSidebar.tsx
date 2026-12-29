@@ -34,6 +34,7 @@ const SECTIONS = [
       { label: "Live Communication", href: "/dashboard/live-communication", icon: Video },
       { label: "Translator", href: "/dashboard/translator", icon: Languages },
       { label: "3D ISL Avatar", href: "/dashboard/isl-avatar", icon: Video },
+      { label: "Smart ISL Practice", href: "/dashboard/isl-practice", icon: Video },
       { label: "Sign Language Studio", href: "/dashboard/ai-sign-recognition", icon: Video },
       { label: "My Learning", href: "/dashboard/isl-academy", icon: BookOpen },
       { label: "Sign Dictionary", href: "#quick-access", icon: Languages },
