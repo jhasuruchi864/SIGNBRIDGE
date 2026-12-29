@@ -13,6 +13,7 @@ from app.api.routes.health import router as health_router
 from app.api.routes.isl import router as isl_router
 from app.api.routes.isl_avatar import router as isl_avatar_router
 from app.api.routes.isl_practice import router as isl_practice_router
+from app.api.routes.sound_alerts import router as sound_alerts_router
 from app.api.routes.messaging import router as messaging_router
 from app.api.routes.recognition import router as recognition_router
 from app.api.routes.translator import router as translator_router
@@ -38,3 +39,4 @@ api_router.include_router(video_router)
 api_router.include_router(translator_router)
 api_router.include_router(isl_avatar_router)
 api_router.include_router(isl_practice_router)
+api_router.include_router(sound_alerts_router)
