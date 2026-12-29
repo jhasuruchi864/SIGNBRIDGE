@@ -18,6 +18,32 @@ interface Avatar3DCanvasProps {
   backgroundTheme: "lavender" | "white" | "dark";
 }
 
+function createArticulatedHand(skinMat: THREE.Material, isLeft: boolean): THREE.Group {
+  const hand = new THREE.Group();
+  const palm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.05), skinMat);
+  hand.add(palm);
+
+  // 4 fingers
+  const fingerOffsets = [-0.048, -0.016, 0.016, 0.048];
+  const fingerLengths = [0.11, 0.13, 0.12, 0.095];
+  fingerOffsets.forEach((x, idx) => {
+    const finger = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.013, 0.011, fingerLengths[idx], 10),
+      skinMat
+    );
+    finger.position.set(x, -0.08 - fingerLengths[idx] / 2, 0);
+    hand.add(finger);
+  });
+
+  // Thumb
+  const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.085, 10), skinMat);
+  thumb.position.set(isLeft ? 0.085 : -0.085, -0.02, 0.015);
+  thumb.rotation.z = isLeft ? -0.55 : 0.55;
+  hand.add(thumb);
+
+  return hand;
+}
+
 export function Avatar3DCanvas({
   keyframes,
   playing,
@@ -48,16 +74,14 @@ export function Avatar3DCanvas({
   useEffect(() => {
     const cam = cameraRef.current;
     if (!cam) return;
-    if (cameraPreset === "front") {
-      cam.position.set(0, 1.4, 3.2);
-      cam.lookAt(0, 1.1, 0);
-    } else if (cameraPreset === "side") {
-      cam.position.set(2.6, 1.4, 1.8);
-      cam.lookAt(0, 1.1, 0);
+    if (cameraPreset === "side") {
+      cam.position.set(2.4, 1.35, 1.4);
     } else if (cameraPreset === "hands") {
-      cam.position.set(0, 1.15, 1.7);
-      cam.lookAt(0, 1.0, 0);
+      cam.position.set(0, 1.1, 1.65);
+    } else {
+      cam.position.set(0, 1.35, 2.75);
     }
+    cam.lookAt(0, 1.05, 0);
   }, [cameraPreset]);
 
   useEffect(() => {
@@ -73,147 +97,160 @@ export function Avatar3DCanvas({
       return;
     }
 
-    const width = container.clientWidth || 600;
-    const height = container.clientHeight || 400;
+    const width = container.clientWidth || 640;
+    const height = container.clientHeight || 420;
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const bgHex =
-      backgroundTheme === "dark"
-        ? 0x13121d
-        : backgroundTheme === "white"
-        ? 0xffffff
-        : 0xf3f0ff;
-    scene.background = new THREE.Color(bgHex);
-
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 50);
-    camera.position.set(0, 1.4, 3.2);
-    camera.lookAt(0, 1.1, 0);
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    camera.position.set(0, 1.35, 2.75);
+    camera.lookAt(0, 1.05, 0);
     cameraRef.current = camera;
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
-    dirLight.position.set(2, 4, 3);
-    scene.add(ambient, dirLight);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+    scene.add(ambient);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    keyLight.position.set(2.2, 3.5, 3);
+    scene.add(keyLight);
 
-    // Articulated Upper-Body Human Avatar
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.55 });
+    const shirtMat = new THREE.MeshStandardMaterial({ color: 0x8065d8, roughness: 0.45 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: 0x242337, roughness: 0.65 });
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.3 });
+
     const avatar = new THREE.Group();
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c2a8 });
-    const shirtMat = new THREE.MeshStandardMaterial({ color: 0x8065d8 });
-    const hairMat = new THREE.MeshStandardMaterial({ color: 0x242337 });
+    scene.add(avatar);
 
-    // Torso
-    const torso = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.28, 0.24, 0.78, 20),
-      shirtMat
-    );
-    torso.position.y = 0.9;
+    // Torso & shoulders
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.27, 0.88, 24), shirtMat);
+    torso.position.y = 0.86;
     avatar.add(torso);
 
-    // Head Group
+    // Head + face
     const headGroup = new THREE.Group();
-    headGroup.position.y = 1.48;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 24, 24), skinMat);
-    const hair = new THREE.Mesh(
-      new THREE.SphereGeometry(0.2, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
+    headGroup.position.y = 1.52;
+    const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), skinMat);
+    const hairMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.23, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.55),
       hairMat
     );
-    hair.position.y = 0.02;
-    headGroup.add(head, hair);
+    hairMesh.position.y = 0.02;
+
+    const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat);
+    leftEye.position.set(-0.075, 0.03, 0.2);
+    const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat);
+    rightEye.position.set(0.075, 0.03, 0.2);
+
+    headGroup.add(headMesh, hairMesh, leftEye, rightEye);
     avatar.add(headGroup);
 
-    // Left Arm + Hand
+    // Left Arm + Articulated 5-Finger Hand
     const lArmGroup = new THREE.Group();
-    lArmGroup.position.set(-0.34, 1.22, 0);
-    const lUpper = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.055, 0.05, 0.48, 12),
-      shirtMat
-    );
-    lUpper.position.y = -0.22;
-    const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.04), skinMat);
-    lHand.position.y = -0.5;
+    lArmGroup.position.set(-0.37, 1.24, 0);
+    const lUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.062, 0.56, 16), shirtMat);
+    lUpper.position.y = -0.26;
+    const lHand = createArticulatedHand(skinMat, true);
+    lHand.position.y = -0.58;
     lArmGroup.add(lUpper, lHand);
     avatar.add(lArmGroup);
 
-    // Right Arm + Hand
+    // Right Arm + Articulated 5-Finger Hand
     const rArmGroup = new THREE.Group();
-    rArmGroup.position.set(0.34, 1.22, 0);
-    const rUpper = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.055, 0.05, 0.48, 12),
-      shirtMat
-    );
-    rUpper.position.y = -0.22;
-    const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.04), skinMat);
-    rHand.position.y = -0.5;
+    rArmGroup.position.set(0.37, 1.24, 0);
+    const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.062, 0.56, 16), shirtMat);
+    rUpper.position.y = -0.26;
+    const rHand = createArticulatedHand(skinMat, false);
+    rHand.position.y = -0.58;
     rArmGroup.add(rUpper, rHand);
     avatar.add(rArmGroup);
 
-    scene.add(avatar);
+    let animTime = 0;
+    let lastTs = performance.now();
+    let rafId = 0;
 
-    let progress = 0;
-    let lastTime = performance.now();
-    let frameId = 0;
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
     const animate = (now: number) => {
-      frameId = requestAnimationFrame(animate);
-      const dt = (now - lastTime) / 1000;
-      lastTime = now;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTs) / 1000, 0.1);
+      lastTs = now;
+
+      if (playingRef.current) {
+        animTime = (animTime + dt * speedRef.current * 0.65) % 1;
+      }
 
       const kfs = keyframesRef.current;
-      if (playingRef.current && kfs.length >= 2) {
-        progress = (progress + dt * 0.45 * speedRef.current) % 1;
-        let idx = 0;
-        while (idx < kfs.length - 2 && kfs[idx + 1].t < progress) {
-          idx++;
+      if (kfs.length >= 2) {
+        let prev = kfs[0];
+        let next = kfs[kfs.length - 1];
+        for (let i = 0; i < kfs.length - 1; i++) {
+          if (animTime >= kfs[i].t && animTime <= kfs[i + 1].t) {
+            prev = kfs[i];
+            next = kfs[i + 1];
+            break;
+          }
         }
-        const a = kfs[idx];
-        const b = kfs[idx + 1];
-        const span = Math.max(0.001, b.t - a.t);
-        const alpha = Math.min(1, Math.max(0, (progress - a.t) / span));
+        const span = Math.max(next.t - prev.t, 0.001);
+        const alpha = Math.min(Math.max((animTime - prev.t) / span, 0), 1);
 
         lArmGroup.rotation.set(
-          THREE.MathUtils.lerp(a.lArm[0], b.lArm[0], alpha),
-          THREE.MathUtils.lerp(a.lArm[1], b.lArm[1], alpha),
-          THREE.MathUtils.lerp(a.lArm[2], b.lArm[2], alpha)
+          lerp(prev.lArm[0], next.lArm[0], alpha),
+          lerp(prev.lArm[1], next.lArm[1], alpha),
+          lerp(prev.lArm[2], next.lArm[2], alpha)
         );
         rArmGroup.rotation.set(
-          THREE.MathUtils.lerp(a.rArm[0], b.rArm[0], alpha),
-          THREE.MathUtils.lerp(a.rArm[1], b.rArm[1], alpha),
-          THREE.MathUtils.lerp(a.rArm[2], b.rArm[2], alpha)
+          lerp(prev.rArm[0], next.rArm[0], alpha),
+          lerp(prev.rArm[1], next.rArm[1], alpha),
+          lerp(prev.rArm[2], next.rArm[2], alpha)
         );
         headGroup.rotation.set(
-          THREE.MathUtils.lerp(a.head[0], b.head[0], alpha),
-          THREE.MathUtils.lerp(a.head[1], b.head[1], alpha),
-          THREE.MathUtils.lerp(a.head[2], b.head[2], alpha)
+          lerp(prev.head[0], next.head[0], alpha),
+          lerp(prev.head[1], next.head[1], alpha),
+          lerp(prev.head[2], next.head[2], alpha)
         );
       }
 
       renderer.render(scene, camera);
     };
-    frameId = requestAnimationFrame(animate);
+
+    rafId = requestAnimationFrame(animate);
+
+    const handleResize = () => {
+      if (!container) return;
+      const w = container.clientWidth || 640;
+      const h = container.clientHeight || 420;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      cancelAnimationFrame(frameId);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
       renderer.dispose();
     };
-  }, [backgroundTheme]);
+  }, []);
+
+  const bgClass =
+    backgroundTheme === "dark"
+      ? "bg-[#1a1829]"
+      : backgroundTheme === "white"
+        ? "bg-white"
+        : "bg-[#F3F0FF]";
 
   if (webglError) {
     return (
-      <div className="flex h-80 items-center justify-center rounded-2xl border border-border bg-background p-6 text-center text-sm text-muted-foreground">
-        WebGL is unavailable in this browser. Please use the written ISL sign description and verified reference guide below.
+      <div className={`flex h-full w-full items-center justify-center rounded-2xl border border-[#8065D8]/20 ${bgClass} p-6 text-center`}>
+        <p className="text-sm text-[#74738A]">
+          3D WebGL preview is unavailable on this device. Please refer to the sign description and hand configuration below.
+        </p>
       </div>
     );
   }
 
-  return (
-    <div
-      ref={containerRef}
-      className="h-80 sm:h-96 w-full overflow-hidden rounded-2xl border border-border"
-      aria-label="Interactive 3D ISL Avatar Canvas"
-    />
-  );
+  return <div ref={containerRef} className={`h-full w-full rounded-2xl border border-[#8065D8]/15 ${bgClass}`} />;
 }
