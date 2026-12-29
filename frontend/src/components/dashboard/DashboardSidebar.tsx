@@ -32,6 +32,7 @@ const SECTIONS = [
       { label: "Overview", href: "/dashboard", icon: Home, active: true },
       { label: "Smart Communication", href: "/dashboard/communication", icon: MessageSquare },
       { label: "Live Communication", href: "/dashboard/live-communication", icon: Video },
+      { label: "Translator", href: "/dashboard/translator", icon: Languages },
       { label: "Sign Language Studio", href: "/dashboard/ai-sign-recognition", icon: Video },
       { label: "My Learning", href: "/dashboard/isl-academy", icon: BookOpen },
       { label: "Sign Dictionary", href: "#quick-access", icon: Languages },

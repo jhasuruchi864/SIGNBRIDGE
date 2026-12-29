@@ -47,6 +47,11 @@ class Settings(BaseSettings):
     WEBRTC_TURN_USER: str | None = None
     WEBRTC_TURN_CREDENTIAL: str | None = None
 
+    # AI Translation Provider
+    TRANSLATION_PROVIDER: str | None = None
+    TRANSLATION_API_URL: str | None = None
+    TRANSLATION_API_KEY: str | None = None
+
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: str | List[str]) -> List[str]:
