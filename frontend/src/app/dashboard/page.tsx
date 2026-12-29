@@ -67,6 +67,36 @@ const QUICK_ACCESS_CARDS = [
     href: "/dashboard/emergency",
     icon: PhoneCall,
   },
+  {
+    title: "3D ISL Avatar Studio",
+    description: "Watch interactive 3D ISL sign demonstrations.",
+    href: "/dashboard/isl-avatar",
+    icon: Sparkles,
+  },
+  {
+    title: "Smart ISL Practice",
+    description: "Practice ISL signs with webcam & AI feedback.",
+    href: "/dashboard/isl-practice",
+    icon: Compass,
+  },
+  {
+    title: "Smart Sound Alerts",
+    description: "Visual & vibration alerts for environmental sounds.",
+    href: "/dashboard/sound-alerts",
+    icon: Bell,
+  },
+  {
+    title: "AI Sign Recognition",
+    description: "Recognize ISL signs live using your camera.",
+    href: "/dashboard/ai-sign-recognition",
+    icon: Activity,
+  },
+  {
+    title: "Multilingual Translator",
+    description: "Translate text & speech across 15 languages.",
+    href: "/dashboard/translator",
+    icon: Languages,
+  },
 ];
 
 export default function DashboardPage() {
