@@ -107,6 +107,14 @@ from app.models.video import (
     VideoMeetingInvitation,
     VideoMeetingParticipant,
 )
+from app.models.isl_practice import (
+    ISLPracticeAchievement,
+    ISLPracticeAttempt,
+    ISLPracticeFeedback,
+    ISLPracticeGoal,
+    ISLPracticePreference,
+    ISLPracticeSession,
+)
 
 __all__ = [
     "User",
