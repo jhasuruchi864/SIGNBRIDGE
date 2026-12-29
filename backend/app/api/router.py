@@ -14,6 +14,7 @@ from app.api.routes.isl import router as isl_router
 from app.api.routes.messaging import router as messaging_router
 from app.api.routes.recognition import router as recognition_router
 from app.api.routes.users import router as users_router
+from app.api.routes.video import router as video_router
 
 api_router = APIRouter(prefix="/api")
 api_router.include_router(health_router)
@@ -30,3 +31,4 @@ api_router.include_router(emergency_router)
 api_router.include_router(community_router)
 api_router.include_router(messaging_router)
 api_router.include_router(admin_router)
+api_router.include_router(video_router)

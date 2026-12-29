@@ -86,6 +86,13 @@ from app.models.recognition import (
     RecognitionPrediction,
     RecognitionSession,
 )
+from app.models.video import (
+    InterpreterRequest,
+    VideoCallSession,
+    VideoMeeting,
+    VideoMeetingInvitation,
+    VideoMeetingParticipant,
+)
 
 __all__ = [
     "User",
