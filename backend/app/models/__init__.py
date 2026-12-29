@@ -72,6 +72,13 @@ from app.models.isl import (
     ISLQuizAttempt,
     ISLUserAchievement,
 )
+from app.models.isl_avatar import (
+    ISLAvatarFavorite,
+    ISLAvatarHistory,
+    ISLAvatarPracticeSession,
+    ISLAvatarPreference,
+    ISLSignAnimation,
+)
 from app.models.messaging import (
     Conversation,
     ConversationMember,
