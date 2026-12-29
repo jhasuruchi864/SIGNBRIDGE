@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     COOKIE_SECURE: bool = False
     COOKIE_SAMESITE: str = "lax"
 
+    # WebRTC STUN / TURN
+    WEBRTC_STUN_URL: str = "stun:stun.l.google.com:19302"
+    WEBRTC_TURN_URL: str | None = None
+    WEBRTC_TURN_USER: str | None = None
+    WEBRTC_TURN_CREDENTIAL: str | None = None
+
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: str | List[str]) -> List[str]:

@@ -34,6 +34,7 @@ SignBridge is a full-stack accessibility platform designed to bridge communicati
 | **Feature 14: Messaging & Notifications** | Done | `/dashboard/messages` & `/dashboard/notifications`, authenticated WebSocket (`WS /api/ws/{id}`), 1-to-1 & group chat, read receipts, TTS playback, notification center & preferences (`/api/messages/*`, `/api/notifications/*`) |
 | **Feature 15: Admin Dashboard** | Done | `/admin`, strict `Administrator` RBAC, 12-section console, user/role management with last-admin protection, verifications, course & community moderation, AI/emergency monitoring, audit logs (`/api/admin/*`) |
 | **Feature 16: Production Readiness** | Done | Security & IDOR tests (`test_security.py`), multi-stage non-root `Dockerfile`s, `docker-compose.prod.yml`, GitHub Actions CI (`.github/workflows/ci.yml`), structured logging, frontend `/api/health` |
+| **Feature 17: Live Video Communication** | Done | `/dashboard/live-communication`, `/room/[roomId]`, `/history`, `/settings`, WebRTC `RTCPeerConnection` + STUN/TURN config, authenticated `WS /api/ws/video/{id}` signaling, secure invitations, interpreter requests (`/api/video-meetings/*`) |
 | **Feature 05+: Upcoming** | Planned | Real-time AI Sign-to-Text Studio, ISL Academy courses, Sign Dictionary, Career Hub |
 
 ---
